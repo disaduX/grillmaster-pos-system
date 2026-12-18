@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrillMaster POS</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sign in and sign up -->
+
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <img src="assets/logo.png" alt="GrillMaster logo" class="login-logo">
+
+      <form id="signin-form">
+        <h1>Welcome to GrillMaster</h1>
+        <p class="muted">Sign in to start taking orders.</p>
+        <label for="login-username">Username</label>
+        <input id="login-username" type="text" placeholder="Enter your username" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" placeholder="Enter your password" required>
+        <p id="login-message" class="form-message" aria-live="polite"></p>
+        <button class="button button-orange button-wide" type="submit">Sign In</button>
+        <p class="switch-line">New here? <button id="show-signup" class="text-button" type="button">Create an account</button></p>
+        <p class="demo-note">Demo account: admin / 1234</p>
+      </form>
+
+      <form id="signup-form" class="hidden">
+        <h1>Create your account</h1>
+        <p class="muted">Choose a username and password.</p>
+        <label for="signup-username">Username</label>
+        <input id="signup-username" type="text" minlength="3" placeholder="At least 3 characters" required>
+        <label for="signup-password">Password</label>
+        <input id="signup-password" type="password" minlength="4" placeholder="At least 4 characters" required>
+        <p id="signup-message" class="form-message" aria-live="polite"></p>
+        <button class="button button-orange button-wide" type="submit">Sign Up</button>
+        <p class="switch-line">Already have an account? <button id="show-signin" class="text-button" type="button">Sign in</button></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- The POS website appears after sign in -->
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="GrillMaster home">
+        <img src="assets/logo.png" alt="" class="brand-logo">
+        <span>Grill<span class="brand-orange">Master</span></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-button active" data-page="home">Home &amp; Order</button>
+        <button class="nav-button" data-page="products">Products</button>
+        <button class="nav-button" data-page="customers">Customers</button>
+        <button class="nav-button" data-page="orders">Orders</button>
+        <button id="logout-button" class="nav-button logout-button">Log Out</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Menu and order summary -->
+
+      <section id="home-page" class="page active">
+        <div class="pos-layout">
+          <section class="menu-panel">
+            <div class="section-heading menu-heading">
+              <div>
+                <p class="eyebrow">FRESH FROM THE GRILL</p>
+                <h1>Our Menu</h1>
+              </div>
+              <div class="category-tabs" aria-label="Menu categories">
+                <button class="category-button active" data-category="All">All</button>
+                <button class="category-button" data-category="Burgers">Burgers</button>
+                <button class="category-button" data-category="Fries">Fries</button>
+                <button class="category-button" data-category="Drinks">Drinks</button>
+              </div>
+            </div>
+            <div id="menu-grid" class="menu-grid"></div>
+          </section>
+
+          <aside class="cart-panel">
+            <div class="cart-title-row">
+              <div>
+                <p class="eyebrow">YOUR CURRENT ORDER</p>
+                <h2>Order Summary</h2>
+              </div>
+              <span id="cart-count" class="cart-count">0</span>
+            </div>
+            <div class="customer-lookup">
+              <label for="customer-phone-lookup">Customer phone number</label>
+              <div class="customer-search-row">
+                <input id="customer-phone-lookup" class="input-field" type="tel" placeholder="Enter phone number">
+                <button id="find-customer" class="button button-light" type="button">Find</button>
+              </div>
+              <p id="customer-lookup-message" class="lookup-message" aria-live="polite">Walk-in customer</p>
+              <div id="new-customer-fields" class="hidden">
+                <label for="quick-customer-name">Customer name</label>
+                <input id="quick-customer-name" class="input-field" type="text" placeholder="Enter customer name">
+                <button id="add-customer-to-order" class="button button-orange button-wide" type="button">Add customer to order</button>
+              </div>
+              <button id="use-walk-in" class="text-button walk-in-button hidden" type="button">Use walk-in customer</button>
+            </div>
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-total-row"><span>Total</span><strong id="cart-total">LKR 0.00</strong></div>
+            <div class="cart-buttons">
+              <button id="clear-cart" class="button button-light" type="button">Clear</button>
+              <button id="place-order" class="button button-orange" type="button">Place Order</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Product create, read, update and delete -->
+
+      <section id="products-page" class="page">
+        <div class="section-heading">
+          <div><p class="eyebrow">MENU SETUP</p><h1>Products</h1></div>
+        </div>
+        <div class="management-layout">
+          <form id="product-form" class="form-card admin-only">
+            <h2 id="product-form-title">Add a product</h2>
+            <label for="product-name">Product name</label>
+            <input id="product-name" class="input-field" type="text" placeholder="e.g. Classic Burger" required>
+            <label for="product-category">Category</label>
+            <select id="product-category" class="input-field" required>
+              <option value="Burgers">Burgers</option>
+              <option value="Fries">Fries</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+            <label for="product-image">Card image</label>
+            <select id="product-image" class="input-field">
+              <option value="">No image</option>
+              <option value="assets/zinger-burger.webp">Zinger Burger</option>
+              <option value="assets/mexican-burger.webp">Mexican Burger</option>
+              <option value="assets/hawaiian-burger.webp">Hawaiian Burger</option>
+              <option value="assets/mushroom-swiss-burger.webp">Mushroom Swiss Burger</option>
+              <option value="assets/fish-fillet-burger.webp">Fish Fillet Burger</option>
+              <option value="assets/spicy-peri-peri-burger.webp">Spicy Peri Peri Burger</option>
+              <option value="assets/cajun-fries.webp">Cajun Fries</option>
+              <option value="assets/sweet-potato-fries.webp">Sweet Potato Fries</option>
+              <option value="assets/waffle-fries.webp">Waffle Fries</option>
+              <option value="assets/truffle-fries.webp">Truffle Fries</option>
+              <option value="assets/chili-cheese-fries.webp">Chili Cheese Fries</option>
+              <option value="assets/steak-cut-fries.webp">Steak Cut Fries</option>
+              <option value="assets/virgin-pina-colada.webp">Virgin Pina Colada</option>
+              <option value="">Blueberry Smoothie (no image)</option>
+              <option value="assets/orange-juice.webp">Orange Juice</option>
+              <option value="assets/lemon-iced-tea.webp">Lemon Iced Tea</option>
+              <option value="assets/strawberry-mojito.webp">Strawberry Mojito</option>
+              <option value="assets/oreo-milkshake.webp">Oreo Milkshake</option>
+              <option value="assets/passion-fruit-mojito.webp">Passion Fruit Mojito</option>
+            </select>
+            <label for="product-price">Price (LKR)</label>
+            <input id="product-price" class="input-field" type="number" min="1" step="1" placeholder="1250" required>
+            <label for="product-stock">Available stock</label>
+            <input id="product-stock" class="input-field" type="number" min="0" step="1" placeholder="Enter quantity" required>
+            <small class="form-help">Sales reduce this number automatically.</small>
+            <button id="product-save" class="button button-orange button-wide" type="submit">Add Product</button>
+            <button id="product-cancel" class="button button-light button-wide hidden" type="button">Cancel edit</button>
+          </form>
+          <section class="table-card">
+            <div class="table-heading"><h2>All Products</h2><span id="product-count" class="small-count"></span></div>
+            <div class="table-scroll"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Available stock</th><th>Sold</th><th>Actions</th></tr></thead><tbody id="products-table"></tbody></table></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Customer create, read, update and delete -->
+
+      <section id="customers-page" class="page">
+        <div class="section-heading"><div><p class="eyebrow">CUSTOMER LIST</p><h1>Customers</h1></div></div>
+        <div class="management-layout">
+          <form id="customer-form" class="form-card admin-only">
+            <h2 id="customer-form-title">Add a customer</h2>
+            <label for="customer-name">Customer name</label>
+            <input id="customer-name" class="input-field" type="text" placeholder="Full name" required>
+            <label for="customer-phone">Phone number</label>
+            <input id="customer-phone" class="input-field" type="tel" placeholder="07X XXX XXXX" required>
+            <button id="customer-save" class="button button-orange button-wide" type="submit">Add Customer</button>
+            <button id="customer-cancel" class="button button-light button-wide hidden" type="button">Cancel edit</button>
+          </form>
+          <section class="table-card">
+            <div class="table-heading"><h2>All Customers</h2><span id="customer-count" class="small-count"></span></div>
+            <div class="table-scroll"><table><thead><tr><th>Name</th><th>Phone</th><th>Orders</th><th>Actions</th></tr></thead><tbody id="customers-table"></tbody></table></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Orders created from the menu can be viewed, edited and deleted -->
+
+      <section id="orders-page" class="page">
+        <div class="section-heading"><div><p class="eyebrow">SAVED TRANSACTIONS</p><h1>Orders</h1></div></div>
+        <section class="table-card order-history-card">
+          <div class="table-heading"><h2>Order History</h2><span id="orders-count" class="small-count"></span></div>
+          <input id="order-search" class="input-field order-search" type="search" placeholder="Search customer by name or phone">
+          <div class="table-scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Date</th><th>Actions</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+          <p id="orders-empty" class="empty-table hidden">Orders will appear here after you place them.</p>
+        </section>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="" class="footer-logo">
+        <strong>GrillMaster Burger Shop</strong>
+      </div>
+      <div class="footer-details">
+        <span>Burgers · Fries · Drinks</span>
+        <span> made to order.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Confirm before removing a product, customer, order or cart item -->
+
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <span class="modal-icon">!</span>
+      <h2 id="confirm-title">Remove item?</h2>
+      <p id="confirm-text">Are you sure you want to remove this item?</p>
+      <div class="modal-buttons">
+        <button id="confirm-yes" class="button button-orange" type="button">Remove</button>
+        <button id="confirm-no" class="button button-light" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit an order and its items -->
+   
+  <div id="order-modal" class="modal hidden admin-only" role="dialog" aria-modal="true" aria-labelledby="edit-order-title">
+    <form id="edit-order-form" class="modal-card order-edit-card">
+      <button id="close-order-modal" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <p class="eyebrow">CHANGE ORDER DETAILS</p>
+      <h2 id="edit-order-title">Edit Order</h2>
+      <label for="edit-order-customer">Customer</label>
+      <select id="edit-order-customer" class="input-field"></select>
+      <div id="edit-order-items" class="edit-order-items"></div>
+      <p class="edit-order-total">New total <strong id="edit-order-total">LKR 0.00</strong></p>
+      <button class="button button-orange button-wide" type="submit">Save Changes</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
